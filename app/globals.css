@@ -1,0 +1,180 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-sans), 'Inter', sans-serif;
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Sidebar Ring & Colors */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Status Colors */
+  --color-navy: var(--navy);
+  --color-teal: var(--teal);
+  --color-pending: var(--pending);
+  --color-returned: var(--returned);
+  --color-published: var(--published);
+  --color-pre-action: var(--pre-action);
+  --color-post-action: var(--post-action);
+}
+
+:root {
+  /* Colors from design.md */
+  --background: #F1F5F9; /* neutral background */
+  --foreground: #0F172A; /* primary headline and core text */
+  --card: #FFFFFF; /* surface */
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  
+  --primary: #4F46E5; /* tertiary - sole driver for interaction */
+  --primary-foreground: #FFFFFF; /* on-primary */
+  
+  --secondary: #F8FAFC;
+  --secondary-foreground: #64748B; /* secondary text and borders */
+  
+  --muted: #F1F5F9; /* neutral */
+  --muted-foreground: #64748B;
+  
+  --accent: #E2E8F0; /* slate-200 */
+  --accent-foreground: #0F172A;
+  
+  --destructive: #EF4444;
+  --border: #E2E8F0; /* slate-200 border */
+  --input: #CBD5E1; /* slate-300 input border */
+  --ring: #4F46E5; /* tertiary */
+  
+  --radius: 12px; /* rounded.lg */
+
+  /* Sidebar Styling */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #64748B;
+  --sidebar-primary: #4F46E5;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F1F5F9;
+  --sidebar-accent-foreground: #0F172A;
+  --sidebar-border: #E2E8F0;
+  --sidebar-ring: #4F46E5;
+
+  /* Custom named status colours mapped to flat design.md palette */
+  --navy: #0F172A;
+  --teal: #4F46E5; /* tertiary indigo action */
+  --pending: #D97706; /* amber-600 */
+  --returned: #EF4444; /* red-500 */
+  --published: #10B981; /* emerald-500 */
+  
+  --pre-action: #4F46E5; /* tertiary */
+  --post-action: #0D9488; /* teal-600 */
+}
+
+.dark {
+  /* Map dark mode to the same high-contrast slate-indigo light theme for consistency with design.md */
+  --background: #F1F5F9;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #4F46E5;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F8FAFC;
+  --secondary-foreground: #64748B;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --accent: #E2E8F0;
+  --accent-foreground: #0F172A;
+  --destructive: #EF4444;
+  --border: #E2E8F0;
+  --input: #CBD5E1;
+  --ring: #4F46E5;
+  --radius: 12px;
+  
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #64748B;
+  --sidebar-primary: #4F46E5;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F1F5F9;
+  --sidebar-accent-foreground: #0F172A;
+  --sidebar-border: #E2E8F0;
+  --sidebar-ring: #4F46E5;
+
+  --navy: #0F172A;
+  --teal: #4F46E5;
+  --pending: #D97706;
+  --returned: #EF4444;
+  --published: #10B981;
+  --pre-action: #4F46E5;
+  --post-action: #0D9488;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Typography Helper Classes */
+@utility text-display {
+  font-family: var(--font-sans);
+  font-size: 3.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+@utility text-h1 {
+  font-family: var(--font-sans);
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@utility text-body-custom {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+@utility text-label-custom {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
